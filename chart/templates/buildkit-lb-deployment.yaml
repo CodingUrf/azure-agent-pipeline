@@ -49,6 +49,9 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             runAsNonRoot: true
+            # L'image déclare USER haproxy (non numérique) : UID 99 explicite requis par runAsNonRoot
+            runAsUser: 99
+            runAsGroup: 99
             capabilities:
               drop:
                 - ALL

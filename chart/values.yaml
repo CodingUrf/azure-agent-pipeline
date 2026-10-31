@@ -60,6 +60,12 @@ buildkit:
     requests:
       cpu: 100m
       memory: 128Mi
+  # Sonde readiness sur le quota de clés du keyring noyau de l'UID 1000 (partagé par le nœud).
+  # Désactivée par défaut : si tous les démons sont retirés, les builds échouent au lieu d'attendre.
+  keyringProbe:
+    enabled: false
+    # Le pod passe NotReady quand il reste moins de `margin` clés avant maxkeys
+    margin: 5
   # Routeur TCP HAProxy (leastconn). Désactivé par défaut.
   # Si enabled: true, les pipelines DOIVENT utiliser tcp://buildkit-lb:6942
   # (et non plus tcp://buildkitd:6942).
@@ -67,6 +73,13 @@ buildkit:
     enabled: false
     replicaCount: 1
     serverSlots: 10
+    # Nombre max de builds simultanés par démon BuildKit. Au-delà, les builds attendent
+    # dans la file HAProxy qu'un démon se libère. 0 = illimité (pas de file d'attente).
+    # Les pipelines doivent appeler `buildctl --wait --timeout <secondes>` : sans ces options,
+    # le client gRPC abandonne au bout de 20 s d'attente dans la file.
+    maxBuildsPerDaemon: 1
+    # Durée max d'attente dans la file avant que le build échoue.
+    queueTimeout: 24h
     image:
       repository: haproxy
       tag: "2.9-alpine"

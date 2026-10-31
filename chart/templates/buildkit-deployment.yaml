@@ -31,18 +31,24 @@ spec:
             - --addr
             - tcp://0.0.0.0:6942
             - --oci-worker-no-process-sandbox
-          # the probe below is to avoid keyrings of pods buildkit to pass the limit and be not functional, so that they restart
-          # when they about to reach the limit
+          # Retire le pod du Service si buildkitd ne répond pas. Avec keyringProbe.enabled, aussi si le quota
+          # de clés du keyring noyau de l'UID 1000 (qnkeys/maxkeys, partagé par le nœud) est presque atteint :
+          # si tous les pods sont retirés, HAProxy refuse les nouveaux builds au lieu de les mettre en file.
           readinessProbe:
             exec:
               command:
+              {{- if .Values.buildkit.keyringProbe.enabled }}
               - sh
               - -c
               - >
-                [ "$(
-                  awk -F: '$1==1000 {print $2}' /proc/key-users \
-                  | awk '{print $1}'
-                )" -le 195 ]
+                buildctl debug workers >/dev/null &&
+                awk -v marge={{ int .Values.buildkit.keyringProbe.margin }} '$1=="1000:" {split($4, q, "/"); n=q[1]; m=q[2]}
+                     END {exit !((n+0) <= (m ? m-marge : 200-marge))}' /proc/key-users
+              {{- else }}
+              - buildctl
+              - debug
+              - workers
+              {{- end }}
             initialDelaySeconds: 5
             periodSeconds: 30
           # the probe below will only work after Release v0.6.3

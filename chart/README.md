@@ -103,6 +103,9 @@ Les sources de l'image sont dans le dépôt [SEPTEO-OPENSOURCE/azure-devops-agen
 >   L'ancienne adresse `tcp://buildkitd:6942` contourne le LB (accès direct aux démons) et **n'utilise pas** le leastconn.
 > - Mettre à jour **tous** les jobs / templates / variables (`BUILDKIT_HOST`, etc.) qui appellent `buildctl` avant d'activer le LB en production.
 > - `buildkit.lb.serverSlots` doit rester **≥** `buildkit.replicaCount`.
+> - Avec `buildkit.lb.maxBuildsPerDaemon > 0` (défaut `1`), les builds en surnombre attendent dans la file HAProxy. Les pipelines doivent alors appeler  
+>   `buildctl --wait --timeout <secondes> --addr tcp://buildkit-lb:6942 ...`  
+>   Sans `--wait --timeout`, le client gRPC abandonne au bout de 20 s d'attente (`error reading server preface` / `context deadline exceeded`). Côté HAProxy, l'attente est bornée par `buildkit.lb.queueTimeout`.
 
 Le LB envoie chaque nouvelle connexion TCP vers le démon qui a le moins de connexions actives (proxy de « job en cours », pas de la RAM/CPU).
 
@@ -389,9 +392,13 @@ Renseigner **soit** `agent.pat`, **soit** `agent.patSecret`.
 | `buildkit.enabled` | Déployer le démon BuildKit rootless et son Service | `true` |
 | `buildkit.replicaCount` | Nombre de pods `buildkitd` | `3` |
 | `buildkit.resources` | Requests / limits de chaque pod `buildkitd` | requests `100m` / `128Mi`, limits `2` / `5120Mi` |
+| `buildkit.keyringProbe.enabled` | Readiness aussi sur le quota de clés keyring de l'UID 1000 (si tous les démons sont retirés, les builds échouent au lieu d'attendre) | `false` |
+| `buildkit.keyringProbe.margin` | Clés restantes avant `maxkeys` sous lesquelles le pod passe NotReady | `5` |
 | `buildkit.lb.enabled` | Déployer HAProxy leastconn (**opt-in** ; implique `tcp://buildkit-lb:6942`) | `false` |
 | `buildkit.lb.replicaCount` | Réplicas du routeur | `1` |
 | `buildkit.lb.serverSlots` | Emplacements backends HAProxy (≥ `replicaCount`) | `10` |
+| `buildkit.lb.maxBuildsPerDaemon` | Builds simultanés max par démon ; au-delà, file d'attente HAProxy (`0` = illimité) | `1` |
+| `buildkit.lb.queueTimeout` | Attente max dans la file avant échec du build | `24h` |
 | `buildkit.lb.image.repository` | Image du routeur | `haproxy` |
 | `buildkit.lb.image.tag` | Tag du routeur | `2.9-alpine` |
 | `buildkit.lb.resources` | Requests / limits du LB | `50m`/`64Mi` → `200m`/`128Mi` |
