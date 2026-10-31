@@ -1,40 +1,222 @@
-- annotations:
-    artifacthub.io/containsSecurityUpdates: "true"
-    artifacthub.io/license: MIT
-    artifacthub.io/links: |-
-      - name: Helm chart
-        url: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
-      - name: Docker image sources
-        url: https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
-      - name: Upstream project (btungut)
-        url: https://github.com/btungut/azure-devops-agent-on-kubernetes
-  apiVersion: v2
-  appVersion: v1.0
-  created: "2026-10-27T11:30:00+01:00"
-  description: Septeo self-hosted Azure DevOps agent on Kubernetes, with a rootless BuildKit daemon for image builds - maintained by the Septeo Integration & Innovation team
-  digest: 66b1d9f808c110a5227df69857341e979ec72cc1525ccd5b66b5d0089071c286
-  home: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
-  keywords:
-  - azure devops
-  - build agent
-  - dockerized agent
-  - azure devops agent on kubernetes
-  - azure devops agent
-  - buildkit
-  - kubernetes
-  - devops
-  - septeo
-  maintainers:
-  - name: Septeo - Integration & Innovation
-  - email: dylan.caudoux@septeo.com
-    name: Dylan Caudoux
-  - email: jonathan.diouf@septeo.com
-    name: Jonathan Diouf
-  name: azure-devops-agent
-  sources:
-  - https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
-  - https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
-  type: application
-  urls:
-  - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-3.1.0.tgz
-  version: 3.1.0
+apiVersion: v1
+entries:
+  azure-devops-agent:
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: Helm chart
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+        - name: Docker image sources
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+        - name: Upstream project (btungut)
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: v1.0
+    created: "2026-10-31T15:51:09.827791163+01:00"
+    description: Septeo self-hosted Azure DevOps agent on Kubernetes, with rootless
+      BuildKit and optional HAProxy leastconn load balancing — maintained by the Septeo
+      Integration & Innovation team
+    digest: 92b83f8e2e198232b22a5f44b0284bc7f346b6fce3444db01a064d46575f38aa
+    home: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - buildkit
+    - haproxy
+    - kubernetes
+    - devops
+    - septeo
+    maintainers:
+    - name: Septeo - Integration & Innovation
+    - email: dylan.caudoux@septeo.com
+      name: Dylan Caudoux
+    - email: jonathan.diouf@septeo.com
+      name: Jonathan Diouf
+    name: azure-devops-agent
+    sources:
+    - https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    - https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-3.2.0.tgz
+    version: 3.2.0
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: Helm chart
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+        - name: Docker image sources
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+        - name: Upstream project (btungut)
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: v1.0
+    created: "2026-10-31T15:51:09.826948515+01:00"
+    description: Septeo self-hosted Azure DevOps agent on Kubernetes, with rootless
+      BuildKit and optional HAProxy leastconn load balancing — maintained by the Septeo
+      Integration & Innovation team
+    digest: 731beb94c3e91d4572310a55fb2ed56caef1b3776fc2bef0c231fce12d2aa438
+    home: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - buildkit
+    - haproxy
+    - kubernetes
+    - devops
+    - septeo
+    maintainers:
+    - name: Septeo - Integration & Innovation
+    - email: dylan.caudoux@septeo.com
+      name: Dylan Caudoux
+    - email: jonathan.diouf@septeo.com
+      name: Jonathan Diouf
+    name: azure-devops-agent
+    sources:
+    - https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    - https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-3.1.0.tgz
+    version: 3.1.0
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: Helm chart
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+        - name: Docker image sources
+          url: https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+        - name: Upstream project (btungut)
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: v1.0
+    created: "2026-10-31T15:51:09.826107429+01:00"
+    description: Septeo self-hosted Azure DevOps agent on Kubernetes, with a rootless
+      BuildKit daemon for image builds - maintained by the Septeo Integration & Innovation
+      team
+    digest: 56ad96fc6f1b906acc297088a5e0f410551fcbe13427f6309ae01f25ba06f6b7
+    home: https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - buildkit
+    - kubernetes
+    - devops
+    - septeo
+    maintainers:
+    - name: Septeo - Integration & Innovation
+    - email: dylan.caudoux@septeo.com
+      name: Dylan Caudoux
+    - email: jonathan.diouf@septeo.com
+      name: Jonathan Diouf
+    name: azure-devops-agent
+    sources:
+    - https://github.com/SEPTEO-OPENSOURCE/azure-agent-pipeline
+    - https://github.com/SEPTEO-OPENSOURCE/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-3.0.0.tgz
+    version: 3.0.0
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: GitHub
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: 3.248.0-stable-v2.1.0
+    created: "2026-10-31T15:51:09.8253574+01:00"
+    description: Dockerized build agent for Azure DevOps
+    digest: 7d776a0efca7afd4fb129501fe4c68a06e3affdb026bf4b40e9933c6254cfeac
+    home: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - kubernetes
+    - devops
+    maintainers:
+    - email: burak.tungut@microsoft.com
+      name: Burak Tungut
+    name: azure-devops-agent
+    sources:
+    - https://github.com/btungut/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-2.1.2.tgz
+    version: 2.1.2
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: GitHub
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: 3.248.0-stable-v2.1.0
+    created: "2026-10-31T15:51:09.824837037+01:00"
+    description: Dockerized build agent for Azure DevOps
+    digest: 4d73c25b6ce728f8312387f56847315ae1e1e4fb527eb454da5c38e888ce1db2
+    home: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - kubernetes
+    - devops
+    maintainers:
+    - email: burak.tungut@microsoft.com
+      name: Burak Tungut
+    name: azure-devops-agent
+    sources:
+    - https://github.com/btungut/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-2.1.1.tgz
+    version: 2.1.1
+  - annotations:
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |-
+        - name: GitHub
+          url: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    apiVersion: v2
+    appVersion: 3.248.0-stable-v2.1.0
+    created: "2026-10-31T15:51:09.824252532+01:00"
+    description: Dockerized build agent for Azure DevOps
+    digest: 153a6ea82b4b49bdddeec8095671c990fe2355da58039aea764ab732f2a7f476
+    home: https://github.com/btungut/azure-devops-agent-on-kubernetes
+    keywords:
+    - azure devops
+    - build agent
+    - dockerized agent
+    - azure devops agent on kubernetes
+    - azure devops agent
+    - kubernetes
+    - devops
+    maintainers:
+    - email: burak.tungut@microsoft.com
+      name: Burak Tungut
+    name: azure-devops-agent
+    sources:
+    - https://github.com/btungut/azure-devops-agent-on-kubernetes
+    type: application
+    urls:
+    - https://septeo-opensource.github.io/azure-agent-pipeline/azure-devops-agent-2.1.0.tgz
+    version: 2.1.0
+generated: "2026-10-31T15:51:09.823576862+01:00"

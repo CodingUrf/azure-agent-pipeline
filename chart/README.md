@@ -6,7 +6,7 @@
 
 Maintenu par l'équipe **Intégration & Innovation** de [Septeo](https://www.septeo.com)
 
-![Helm chart](https://img.shields.io/badge/chart-3.1.0-0F1689?logo=helm&logoColor=white)
+![Helm chart](https://img.shields.io/badge/chart-3.2.0-0F1689?logo=helm&logoColor=white)
 ![Agent Azure DevOps](https://img.shields.io/badge/agent-5.280.0-0078D7?logo=azuredevops&logoColor=white)
 ![BuildKit](https://img.shields.io/badge/BuildKit-0.34.0-2496ED?logo=docker&logoColor=white)
 ![HAProxy LB](https://img.shields.io/badge/BuildKit%20LB-opt--in%20leastconn-orange?logo=haproxy&logoColor=white)
@@ -70,6 +70,7 @@ flowchart LR
 
 | Chart | Image de l'agent | Agent Azure DevOps | Client BuildKit | LB BuildKit |
 |-------|------------------|--------------------|-----------------|-------------|
+| **3.2.0** | `registry.septeo.fr/septeo-ado/azure-agent:v1.0` | **5.280.0** | **0.34.0** | Optionnel (HAProxy leastconn + file d'attente, **off** par défaut) |
 | **3.1.0** | `registry.septeo.fr/septeo-ado/azure-agent:v1.0` | **5.280.0** | **0.34.0** | Optionnel (HAProxy leastconn, **off** par défaut) |
 | **3.0.0** | `registry.septeo.fr/septeo-ado/azure-agent:v1.0` | **5.280.0** | **0.34.0** | — |
 | 2.1.1 | `42069789/azure-agent:latest` | 3.248.0 | 0.19.0 | — |
@@ -89,6 +90,21 @@ Les sources de l'image sont dans le dépôt [SEPTEO-OPENSOURCE/azure-devops-agen
 
 ## Nouveautés
 
+### 3.2.0 — octobre 2026
+
+**File d'attente BuildKit dans le LB** et correctifs.
+
+> **Warning — pipelines utilisant le LB (`buildkit.lb.enabled: true`)**
+>
+> - Par défaut, `buildkit.lb.maxBuildsPerDaemon: 1` : un seul build à la fois par démon, les builds en surnombre attendent dans la file HAProxy (au plus `buildkit.lb.queueTimeout`, `24h` par défaut).
+> - Les pipelines doivent appeler  
+>   `buildctl --wait --timeout <secondes> --addr tcp://buildkit-lb:6942 ...`  
+>   Sans `--wait --timeout`, le client gRPC abandonne au bout de 20 s d'attente (`error reading server preface` / `context deadline exceeded`).
+> - Pour retrouver le comportement 3.1.0 (pas de file d'attente) : `buildkit.lb.maxBuildsPerDaemon: 0`.
+
+- **Sonde readiness BuildKit** : `buildctl debug workers` par défaut. Le contrôle du quota de clés keyring de l'UID 1000 devient optionnel (`buildkit.keyringProbe.enabled`, `false` par défaut) et corrigé : il compare `qnkeys` à `maxkeys` et ne plante plus (`sh: out of range`) quand l'UID 1000 n'a encore aucune clé.
+- **HAProxy** : `runAsUser`/`runAsGroup` `99` ; sans eux, `runAsNonRoot` empêchait le conteneur de démarrer (`CreateContainerConfigError`).
+
 ### 3.1.0 — octobre 2026
 
 **Load balancer BuildKit optionnel** (HAProxy `balance leastconn`), **désactivé par défaut**.
@@ -103,9 +119,6 @@ Les sources de l'image sont dans le dépôt [SEPTEO-OPENSOURCE/azure-devops-agen
 >   L'ancienne adresse `tcp://buildkitd:6942` contourne le LB (accès direct aux démons) et **n'utilise pas** le leastconn.
 > - Mettre à jour **tous** les jobs / templates / variables (`BUILDKIT_HOST`, etc.) qui appellent `buildctl` avant d'activer le LB en production.
 > - `buildkit.lb.serverSlots` doit rester **≥** `buildkit.replicaCount`.
-> - Avec `buildkit.lb.maxBuildsPerDaemon > 0` (défaut `1`), les builds en surnombre attendent dans la file HAProxy. Les pipelines doivent alors appeler  
->   `buildctl --wait --timeout <secondes> --addr tcp://buildkit-lb:6942 ...`  
->   Sans `--wait --timeout`, le client gRPC abandonne au bout de 20 s d'attente (`error reading server preface` / `context deadline exceeded`). Côté HAProxy, l'attente est bornée par `buildkit.lb.queueTimeout`.
 
 Le LB envoie chaque nouvelle connexion TCP vers le démon qui a le moins de connexions actives (proxy de « job en cours », pas de la RAM/CPU).
 
